@@ -1,0 +1,283 @@
+% =========================
+% Engine: LuaLaTeX
+% =========================
+
+% --- fonts / Japanese ---
+\usepackage{fontspec}
+\usepackage[deluxe]{luatexja-preset}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+% --- layout ---
+\usepackage{geometry}
+\geometry{
+  left=20mm,
+  right=20mm,
+  top=25mm,
+  bottom=22mm,
+  headheight=20pt
+}
+
+\usepackage{indentfirst}
+\setlength{\parindent}{1em}
+\raggedbottom
+
+% --- math / graphics / tables ---
+\usepackage{mathtools}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\setmathfont{TeX Gyre Pagella Math}[range={bb,bbit}, Scale=MatchUppercase]
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ReportInk}{HTML}{1F2933}
+\definecolor{ReportBlue}{HTML}{1F4E79}
+\definecolor{ReportGreen}{HTML}{2F6F4E}
+\usepackage{siunitx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\newcommand{\algorithmicgiven}{\textbf{Given:}}
+\newcommand{\algorithmicset}{\textbf{Set:}}
+
+\newcommand{\GIVEN}{\item[\algorithmicgiven]}
+\newcommand{\SET}{\item[\algorithmicset]}
+% --- captions ---
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=quad
+}
+
+% --- lists ---
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.2em}
+\setlist[enumerate]{leftmargin=1.6em}
+
+% --- boxes / decoration ---
+\usepackage[normalem]{ulem}
+\usepackage[most]{tcolorbox}
+
+% --- code listings ---
+\usepackage[newfloat]{minted}
+\usemintedstyle{xcode}
+\setminted{
+  fontsize=\small,
+  breaklines=true,
+  frame=single,
+  framesep=2mm
+}
+
+\newlength{\listingsepshrink}
+\setlength{\listingsepshrink}{2mm}      
+\newlength{\listingsepbelowextra}
+\setlength{\listingsepbelowextra}{4mm}  
+\newlength{\origintextsep}
+\AddToHook{env/listing/before}{%
+  \setlength{\origintextsep}{\intextsep}%
+  \addtolength{\intextsep}{-\listingsepshrink}%
+}
+\AddToHook{env/listing/after}{%
+  \vspace{-\listingsepbelowextra}%
+  \setlength{\intextsep}{\origintextsep}%
+}
+
+% --- headings / counters ---
+\usepackage{chngcntr}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{tocloft}
+\usepackage{fancyhdr}
+
+% --- bibliography ---
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  url=true,
+  doi=true,
+  isbn=false,
+  autocite=superscript
+]{biblatex}
+\addbibresource{ref.bib}
+\AtBeginBibliography{\raggedright}
+
+% --- links: load late ---
+\usepackage[unicode]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=red,
+  filecolor=ReportBlue,
+  urlcolor=ReportBlue,
+  citecolor=ReportGreen,
+  pdfborder={0 0 0},
+}
+
+% =========================
+% Document information
+% =========================
+
+\newif\ifthesismode
+\thesismodefalse 
+\newcommand{\coursename}{並列分散処理 第1回課題}
+\newcommand{\reporttitle}{スーパーリニア}
+\newcommand{\studentid}{2431050}
+\newcommand{\studentname}{関口 陽太}
+\newcommand{\department}{情報工学部 情報科学科}
+\newcommand{\instructor}{}
+\newcommand{\submissiondate}{\today}
+
+\newcommand{\logoFile}{}% path to logo file (png/pdf). Empty -> no logo
+\newif\ifshowlogo
+\showlogofalse
+\newcommand{\logoWidth}{0.18\linewidth}
+\newif\ifshowdate
+\showdatetrue
+
+\newcommand{\headerleft}{%
+  \coursename\ \reporttitle
+}
+% --- title block (matches preamble.tex) ---
+\title{%
+  \vspace*{-20mm}
+  \begin{center}
+    \ifshowlogo\ifdefempty{\logoFile}{}{\includegraphics[width=\logoWidth]{\logoFile}\par\vspace{4mm}}\fi
+    \ifthesismode
+      {\small\scshape \coursename\par}
+      \vspace{3mm}
+      {\Large\bfseries \reporttitle\par}
+    \else
+      {\LARGE\bfseries \coursename\par}
+      \vspace{2mm}
+      {\large\bfseries \reporttitle\par}
+    \fi
+  \end{center}%
+}
+\author{}
+\date{}
+
+% --- suppress empty author/date spacing in \maketitle ---
+\makeatletter
+\def\@maketitle{%
+  \newpage\null
+  \vskip 2em
+  \begin{center}%
+    \let\footnote\thanks
+    {\LARGE \@title \par}%
+    \ifx\@author\@empty\else
+      \vskip 1.5em
+      {\large\lineskip .5em
+        \begin{tabular}[t]{c}\@author\end{tabular}\par}%
+      \ifx\@date\@empty\else\vskip 1em{\large \@date}\fi
+    \fi
+  \end{center}%
+  \par\vskip 1.5em
+}
+\makeatother
+
+% =========================
+% Section numbering
+% =========================
+
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% --- 図・表・式・Listingの表示設定 ---
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\thelisting}{\thesection.\arabic{listing}}
+
+% --- セクションごとに番号をリセット ---
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+\counterwithin{listing}{section}
+
+% =========================
+% Heading styles
+% =========================
+
+% \section
+\titleformat{\section}
+  {\bfseries\fontsize{14.5pt}{17.5pt}\selectfont}
+  {\thesection}{0.8em}
+  {}
+  [\nopagebreak]
+\titlespacing*{\section}
+  {0pt}{4.0ex plus .6ex minus .3ex}{1.8ex plus .3ex}
+
+% \subsection
+\titleformat{\subsection}
+  {\bfseries\fontsize{13pt}{15.5pt}\selectfont}
+  {\thesubsection}{0.6em}
+  {}
+  [\nopagebreak]
+\titlespacing*{\subsection}
+  {0pt}{3.2ex plus .5ex minus .2ex}{1.2ex plus .2ex}
+
+% \subsubsection
+\titleformat{\subsubsection}
+  {\bfseries\fontsize{12pt}{14.5pt}\selectfont}
+  {\thesubsubsection}{0.5em}
+  {}
+  [\nopagebreak]
+\titlespacing*{\subsubsection}
+  {0pt}{2.5ex plus .4ex minus .2ex}{0.8ex plus .2ex}
+
+% \paragraph（run-in）：黒四角を残す
+\titleformat{\paragraph}[runin]
+  {\normalfont\normalsize\bfseries}
+  {\makebox[1em][c]{\rule{0.7em}{0.7em}}}
+  {0.3em}{}
+\titlespacing*{\paragraph}
+  {0pt}{1.8ex plus .3ex}{1em}
+
+% =========================
+% Captions / references / TOC
+% =========================
+
+\makeatletter
+\AtBeginDocument{\renewcommand{\numberline}[1]{#1\hskip0.5em}}
+\renewcommand{\thesubfigure}{\,(\alph{subfigure})}
+\renewcommand{\thesubtable}{\,(\alph{subtable})}
+\renewcommand{\p@subfigure}{\thefigure}
+\renewcommand{\p@subtable}{\thetable}
+\renewcommand{\theHlisting}{\thesection.\arabic{listing}}
+
+\captionsetup[subfigure]{labelformat=simple}
+\captionsetup[subtable]{labelformat=simple}
+
+\renewcommand{\today}{%
+ \number\year 年%
+ \ifnum\month<10 0\fi\number\month 月%
+ \ifnum\day<10 0\fi\number\day 日%
+}
+\makeatother
+
+% --- table of contents ---
+\cftpagenumbersoff{subsubsection}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{4}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\setlength{\cftbeforesecskip}{0.5ex}
+
+% =========================
+% Header / footer
+% =========================
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small \headerleft}
+\fancyhead[C]{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
